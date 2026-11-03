@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Wrench, LayoutGrid, Zap, ArrowDown, Copy, Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { MCP_CATEGORIES } from "@/lib/mcp-data";
 import {
   Card,
   CardHeader,
@@ -32,6 +33,9 @@ const INITIAL_GATEWAY_SUITE = [
 export function HeroSection() {
   const [copied, setCopied] = useState(false);
   const [configMode, setConfigMode] = useState<"broker" | "virtual">("broker");
+
+  const totalCatalogTools = MCP_CATEGORIES.reduce((acc, cat) => acc + cat.tools.length, 0);
+  const totalCategories = MCP_CATEGORIES.length;
 
   const mcpConfig =
     configMode === "broker"
@@ -144,13 +148,13 @@ export function HeroSection() {
 
                 <div className="p-5 sm:p-6 bg-card flex flex-col justify-between">
                   <div className="font-display text-4xl sm:text-5xl font-black tracking-tight text-foreground tabular-nums leading-none">
-                    455
+                    {totalCatalogTools}
                   </div>
                   <div className="mt-2 text-sm font-bold text-foreground">
                     Built-in tools
                   </div>
                   <div className="mt-2 pt-2 border-t border-[#C8C5BC] flex items-center justify-between font-mono text-[10px] font-semibold text-muted-foreground">
-                    <span>IN 88 CATEGORIES</span>
+                    <span>IN {totalCategories} CATEGORIES</span>
                     <span className="text-[#0047BB]">+ YOURS</span>
                   </div>
                 </div>
@@ -170,9 +174,6 @@ export function HeroSection() {
                   Join the preview
                   <ArrowRight className="h-4 w-4" />
                 </a>
-              </Button>
-              <Button size="lg" variant="secondary" asChild>
-                <a href="#simulator">Work out what you&apos;d save</a>
               </Button>
             </div>
           </div>

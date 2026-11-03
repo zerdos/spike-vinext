@@ -22,10 +22,11 @@ describe("Waitlist Feature & Top Bar Overhaul", () => {
     it("renders working navigation links", () => {
       render(<Header />);
 
-      expect(screen.getAllByRole("link", { name: /playground/i })[0]).toHaveAttribute("href", "/#playground");
-      expect(screen.getAllByRole("link", { name: /roi simulator/i })[0]).toHaveAttribute("href", "/#simulator");
       expect(screen.getAllByRole("link", { name: /docs/i })[0]).toHaveAttribute("href", "/#how-it-works");
       expect(screen.getAllByRole("link", { name: /setup guide/i })[0]).toHaveAttribute("href", "/#get-connected");
+      expect(screen.getAllByRole("link", { name: /blog/i })[0]).toHaveAttribute("href", "/blog");
+      expect(screen.queryByRole("link", { name: /roi simulator/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: /playground/i })).not.toBeInTheDocument();
     });
 
     it("has search tools button with Cmd+K badge", () => {

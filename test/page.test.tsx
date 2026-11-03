@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent, act } from "@testing-library/react";
 import Home from "@/app/page";
+import { McpPlayground } from "@/components/mcp-playground";
 
 describe("Landing Page (MCP Server - Spike Land)", () => {
   it("renders header, hero headline, and key metric counters", () => {
@@ -13,7 +14,8 @@ describe("Landing Page (MCP Server - Spike Land)", () => {
     expect(screen.getAllByText("mount_mcp_server").length).toBeGreaterThan(0);
 
     // Metrics
-    expect(screen.getByText("455")).toBeInTheDocument();
+    expect(screen.getByText("52")).toBeInTheDocument();
+    expect(screen.getByText(/IN 6 CATEGORIES/i)).toBeInTheDocument();
     expect(screen.getByText("0")).toBeInTheDocument();
     expect(screen.getByText("6")).toBeInTheDocument();
     expect(screen.getByText("Gateway Tools")).toBeInTheDocument();
@@ -63,6 +65,12 @@ describe("Landing Page (MCP Server - Spike Land)", () => {
     expect(screen.getByText(/curl request/i)).toBeInTheDocument();
   });
 
+  it("does not render the ROI calculator or MCP playground on the home page", () => {
+    render(<Home />);
+    expect(screen.queryByText("Interactive Playground")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Token Savings ROI Calculator/i)).not.toBeInTheDocument();
+  });
+
   it("renders interactive playground and allows tool execution", async () => {
     vi.spyOn(globalThis, "fetch").mockResolvedValue(
       new Response(
@@ -77,7 +85,7 @@ describe("Landing Page (MCP Server - Spike Land)", () => {
       )
     );
 
-    render(<Home />);
+    render(<McpPlayground />);
 
     expect(screen.getByText("Interactive Playground")).toBeInTheDocument();
     expect(screen.getAllByText("Platform Core").length).toBeGreaterThan(0);

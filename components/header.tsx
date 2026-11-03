@@ -26,6 +26,7 @@ import {
   BEARER_TOKEN_CHANGED_EVENT,
 } from "@/lib/auth/client-token";
 import { useAuth } from "@workos-inc/authkit-react";
+import { MCP_CATEGORIES } from "@/lib/mcp-data";
 
 function useSafeAuth() {
   try {
@@ -58,6 +59,8 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const workosAuth = useSafeAuth();
+
+  const totalCatalogTools = MCP_CATEGORIES.reduce((acc, cat) => acc + cat.tools.length, 0);
 
   // Authentication status check
   useEffect(() => {
@@ -177,7 +180,7 @@ export function Header() {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
       el.focus();
     } else {
-      window.location.href = "/#playground";
+      window.location.href = "/mcp#playground";
     }
   };
 
@@ -225,25 +228,7 @@ export function Header() {
               asChild
               className="shrink-0 font-medium text-xs xl:text-sm text-foreground/80 hover:text-foreground"
             >
-              <a href="/#playground">Playground</a>
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="shrink-0 font-medium text-xs xl:text-sm text-foreground/80 hover:text-foreground"
-            >
               <a href="/blog">Blog</a>
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              asChild
-              className="shrink-0 font-medium text-xs xl:text-sm text-foreground/80 hover:text-foreground"
-            >
-              <a href="/#simulator" aria-label="ROI Simulator">
-                <span className="hidden xl:inline">ROI </span>Simulator
-              </a>
             </Button>
             <Button
               variant="ghost"
@@ -383,7 +368,7 @@ export function Header() {
               >
                 <span className="flex items-center gap-2 shrink-0">
                   <Search className="h-4 w-4 text-muted-foreground shrink-0" />
-                  <span className="text-sm">Search 455 tools...</span>
+                  <span className="text-sm">Search {totalCatalogTools} tools...</span>
                 </span>
                 <kbd className="h-5 items-center rounded-sm border border-[#C8C5BC] bg-secondary px-1.5 font-mono text-[10px] font-semibold text-foreground inline-flex shrink-0">
                   Cmd+K
@@ -420,31 +405,9 @@ export function Header() {
               asChild
               onClick={() => setMobileMenuOpen(false)}
             >
-              <a href="/#playground">
-                <Terminal className="h-4 w-4 text-primary shrink-0" />
-                <span>Playground</span>
-              </a>
-            </Button>
-            <Button
-              variant="ghost"
-              className="justify-start gap-2.5 h-10 text-sm font-medium"
-              asChild
-              onClick={() => setMobileMenuOpen(false)}
-            >
               <a href="/blog">
                 <FileText className="h-4 w-4 text-primary shrink-0" />
                 <span>Blog</span>
-              </a>
-            </Button>
-            <Button
-              variant="ghost"
-              className="justify-start gap-2.5 h-10 text-sm font-medium"
-              asChild
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <a href="/#simulator">
-                <TrendingUp className="h-4 w-4 text-[#0D7A5F] shrink-0" />
-                <span>ROI Simulator</span>
               </a>
             </Button>
             <Button
